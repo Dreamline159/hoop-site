@@ -1,0 +1,95 @@
+/* Spoon Flick minigame. Sits on the page tokens: --accent, --deep, --tint, --ink, --card, --muted,
+   --display, --sk (sketchy corner radius) and --hand (hand-lettered face). */
+:root{--g-cream:#FFF8EE;--g-metal:#EDF0F4;--g-blush:#F58CA0;--g-tongue:#E8496D}
+
+/* ---------- page layout ---------- */
+.g-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr);gap:clamp(22px,3.4vw,44px);align-items:start;padding-bottom:80px}
+@media(max-width:900px){.g-layout{grid-template-columns:minmax(0,1fr)}}
+.g-hud{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:14px}
+.g-hud>div{display:grid;gap:2px}.g-hud>div:last-child{text-align:right}
+.g-hud b{font:700 22px/1.15 var(--display);font-variant-numeric:tabular-nums}
+.g-hud #gNext{font:400 32px/1.15 var(--hand);color:var(--deep)}
+
+/* ---------- stage ---------- */
+.g-wrap{position:relative}
+.g-stage{width:100%;aspect-ratio:560/420;border:2px solid var(--ink);border-radius:var(--sk);background:color-mix(in srgb,var(--tint) 46%,#fff);box-shadow:8px 9px 0 var(--accent);overflow:hidden;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;transition:box-shadow .15s}
+.g-stage:focus-visible{border-radius:var(--sk)}
+.g-wrap.is-charging .g-stage{box-shadow:4px 5px 0 var(--accent)}
+.g-wrap.is-done .g-stage{min-height:372px}
+.g-svg{display:block;width:100%;height:100%;pointer-events:none}
+.g-hint{position:absolute;left:50%;top:25%;translate:-50% 0;width:max-content;max-width:calc(100% - 28px);text-align:center;font:400 clamp(19px,3.2vw,27px)/1.3 var(--hand);background:var(--g-cream);border:2px solid var(--ink);border-radius:var(--sk);box-shadow:3px 4px 0 var(--ink);padding:6px 18px 8px;rotate:-2deg;pointer-events:none;animation:g-nudge 1.6s ease-in-out infinite}
+@keyframes g-nudge{50%{translate:-50% 7px}}
+
+/* ---------- drawn parts ---------- */
+.g-svg .ink{stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.g-svg .thin{stroke-width:2}
+.g-svg .line{fill:none}
+.g-svg .acc{fill:var(--accent)}
+.g-svg .deep{fill:var(--deep)}
+.g-svg .cream{fill:var(--g-cream)}
+.g-svg .metal{fill:var(--g-metal)}
+.g-svg .ck{fill:var(--accent);opacity:.24}
+.g-shadow{fill:var(--ink);opacity:.13}
+.g-milk{fill:var(--g-milk,#FFFDF6);stroke:var(--ink);stroke-width:2;transition:fill .5s}
+.g-blush{fill:var(--g-blush);opacity:.8}
+.g-glint{fill:#fff}
+.g-dot{fill:var(--ink);opacity:0}
+.is-charging .g-dot{opacity:.5}
+.g-shine{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;opacity:.75}
+.g-hoop.sunk{opacity:0;transition:opacity .2s}
+.g-hoop.spent{opacity:0;transition:opacity .45s .35s}
+.g-drop{fill:var(--g-milk,#FFFDF6);stroke:var(--ink);stroke-width:1.6}
+
+/* bowl face: idle, happy (is-yum) and surprised (is-oops) */
+.g-svg .fy,.g-svg .my,.g-svg .mo{display:none}
+.g-svg .my{fill:var(--g-tongue)}
+.is-yum .fi,.is-yum .mi,.is-oops .mi{display:none}
+.is-yum .fy,.is-yum .my,.is-oops .mo{display:inline}
+
+/* bunting: one flag per flavor, doubles as the scoreboard */
+.g-flag .fill{fill:var(--g-cream);transition:fill .3s}
+.g-flag .tip{fill:var(--c)}
+.g-flag .ring{fill:none;stroke:#fff;stroke-width:3;display:none}
+.g-flag .x{display:none}
+.g-flag.hit .fill{fill:var(--c)}.g-flag.hit .tip{display:none}.g-flag.hit .ring{display:inline}
+.g-flag.miss .tip{opacity:.3}.g-flag.miss .x{display:inline}
+.g-flag.now{transform-origin:0 0;animation:g-sway .9s ease-in-out infinite}
+@keyframes g-sway{50%{transform:rotate(8deg)}}
+
+.g-pop{font:400 30px var(--hand);fill:var(--ink);stroke:var(--g-cream);stroke-width:7px;stroke-linejoin:round;paint-order:stroke;text-anchor:middle;transform-box:fill-box;transform-origin:center;animation:g-pop .9s ease-out both}
+@keyframes g-pop{from{opacity:0;transform:translateY(12px) scale(.5)}22%{opacity:1;transform:translateY(-6px) scale(1.12)}70%{opacity:1}to{opacity:0;transform:translateY(-34px)}}
+
+/* ---------- result card ---------- */
+.g-result{position:absolute;inset:2px;display:grid;place-items:center;padding:12px;background:color-mix(in srgb,var(--tint) 74%,transparent);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border-radius:var(--sk)}
+.g-card{display:grid;justify-items:center;gap:8px;text-align:center;max-width:min(410px,100%);background:var(--card);border:2px solid var(--ink);border-radius:var(--sk);box-shadow:6px 7px 0 var(--ink);padding:16px 24px 20px;animation:pop .35s cubic-bezier(.2,.7,.2,1)}
+.g-card:focus-visible{border-radius:var(--sk)}
+.g-art{width:clamp(64px,12vw,96px)}
+.g-title{font:400 clamp(30px,4.4vw,42px)/1.15 var(--hand);letter-spacing:0}
+.g-tally{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;font-size:14px;color:var(--muted)}
+.g-tally b{color:var(--ink);font-variant-numeric:tabular-nums}
+.g-ticket{display:grid;justify-items:center;gap:2px;border:2px dashed var(--ink);border-radius:var(--sk);background:color-mix(in srgb,var(--accent) 12%,#fff);padding:8px 20px 10px;rotate:-1.5deg}
+.g-ticket code{font:700 clamp(18px,2.6vw,24px)/1.2 var(--display);letter-spacing:.06em}
+.g-nudge{font-size:15px;color:var(--muted)}
+.g-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:6px}
+
+/* ---------- side panels ---------- */
+.g-side{display:grid;gap:22px}
+.g-panel{display:grid;gap:12px;background:var(--card);border:2px solid var(--ink);border-radius:var(--sk);padding:22px 24px}
+.g-panel:first-child{box-shadow:6px 7px 0 var(--accent)}
+.g-panel:last-child{box-shadow:6px 7px 0 var(--ink)}
+.g-steps,.g-ladder{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.g-steps{counter-reset:g}
+.g-steps li{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:12px;font-size:15.5px;counter-increment:g}
+.g-steps li::before{content:counter(g);display:grid;place-items:center;width:30px;height:30px;border:2px solid var(--ink);border-radius:50%;background:var(--tint);font:400 24px/1 var(--hand);color:var(--deep)}
+.g-ladder li{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:12px;font-weight:600;font-size:15px}
+.g-ladder i{width:26px;aspect-ratio:1;border-radius:50%;border:8px solid var(--c);box-shadow:0 0 0 2px var(--ink),inset 0 0 0 2px var(--ink)}
+.g-ladder b{font:700 17px var(--display);min-width:2.1em}
+
+/* ---------- home teaser ---------- */
+.g-teaser{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(14px,3vw,32px);background:var(--card);border:2px solid var(--ink);border-radius:var(--sk);box-shadow:8px 9px 0 var(--accent);padding:clamp(18px,3vw,30px);text-decoration:none;transition:translate .2s,box-shadow .2s}
+.g-teaser:hover{translate:-2px -3px;box-shadow:12px 14px 0 var(--accent)}
+.g-teaser-art{width:clamp(72px,11vw,124px)}
+.g-teaser-copy{display:grid;gap:6px}
+.g-teaser-copy b{font:700 clamp(22px,3vw,34px)/1.15 var(--display);letter-spacing:-.02em}
+html[lang=th] .g-teaser-copy b{line-height:1.3;letter-spacing:0}
+@media(max-width:640px){.g-teaser{grid-template-columns:auto 1fr}.g-teaser .btn{grid-column:1/-1;justify-content:center}}
